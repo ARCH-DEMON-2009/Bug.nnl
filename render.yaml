@@ -1,3 +1,4 @@
+=== FILE: render.yaml ===
 services:
   - type: web
     name: nnl-dump
@@ -10,12 +11,18 @@ services:
     autoDeploy: false
     envVars:
       - key: PYTHON_VERSION
-        value: 3.11.9
+        value: "3.12.7"
       - key: AUTOSTART
         value: "1"
       - key: SELF_PING
         value: "1"
       - key: PING_SECONDS
         value: "240"
+      - key: CONC
+        value: "2"
+      - key: GAP_MS
+        value: "150"
+      - key: STALL_SECS
+        value: "75"
       - key: DATA_DIR
         value: "."
