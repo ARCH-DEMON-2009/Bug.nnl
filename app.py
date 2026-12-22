@@ -192,20 +192,7 @@ def probe_scheme():
 
     for scheme in candidates:
         a = _raw(scheme, 1, PAGE_SIZE)
-        if not a:
-            continue
-        b = _raw(scheme, 2, PAGE_SIZE)
-        if not b:
-            continue
-        ka = {key_of(r) for r in a if isinstance(r, dict)}
-        kb = {key_of(r) for r in b if isinstance(r, dict)}
-        overlap = ka & kb
-        if ka and kb and not overlap:
-            return scheme, max(1, min(len(a), len(b), PAGE_SIZE))
-    # Fallback: return first scheme with non-empty page 1 records
-    for scheme in candidates:
-        a = _raw(scheme, 1, PAGE_SIZE)
-        if a:
+        if a and isinstance(a, list) and len(a) > 0:
             return a, PAGE_SIZE
     return None, 0
 
