@@ -66,6 +66,8 @@ SCHEMES = [
     {"mode": "page", "p": "p", "s": "per_page"},
     {"mode": "offset", "p": "offset", "s": "limit"},
     {"mode": "offset", "p": "start", "s": "limit"},
+    {"mode": "page", "p": "page", "s": "per_page"},
+    {"mode": "page", "p": "p", "s": "page_size"},
 ]
 
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -197,8 +199,14 @@ def probe_scheme():
             continue
         ka = {key_of(r) for r in a if isinstance(r, dict)}
         kb = {key_of(r) for r in b if isinstance(r, dict)}
-        if ka and kb and not (ka & kb):
+        overlap = ka & kb
+        if ka and kb and not overlap:
             return scheme, max(1, min(len(a), len(b), PAGE_SIZE))
+    # Fallback: return first scheme with non-empty page 1 records
+    for scheme in candidates:
+        a = _raw(scheme, 1, PAGE_SIZE)
+        if a:
+            return a, PAGE_SIZE
     return None, 0
 
 
