@@ -193,7 +193,7 @@ def probe_scheme():
     for scheme in candidates:
         a = _raw(scheme, 1, PAGE_SIZE)
         if a and isinstance(a, list) and len(a) > 0:
-            return a, PAGE_SIZE
+            return scheme, PAGE_SIZE
     return None, 0
 
 
