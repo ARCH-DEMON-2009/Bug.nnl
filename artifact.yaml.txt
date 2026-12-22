@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nnl-dump
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: AUTOSTART
+        value: "1"
+      - key: SELF_PING
+        value: "1"
+      - key: PING_SECONDS
+        value: "240"
+      - key: DATA_DIR
+        value: "."
