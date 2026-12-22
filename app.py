@@ -1,4 +1,3 @@
-=== FILE: app.py ===
 #!/usr/bin/env python3
 """
 Crawl the unauthenticated plan_leads endpoint, write users.json, serve a
