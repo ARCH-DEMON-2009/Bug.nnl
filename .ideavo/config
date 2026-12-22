@@ -1,0 +1,12 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [],
+  "codeChecks": ["python -m py_compile app.py"],
+  "buildSteps": [],
+  "runStep": {"name": "Run dev server", "command": "ALLOWED_HOSTS=e2b.app,agent37.app,on.boat.dev PORT=8000 python app.py", "port": 8000},
+  "deploySteps": [],
+  "cleanupFiles": ["users.json", "users.ndjson", ".nnl_state.json", "manifest.json"],
+  "packageManager": "pip",
+  "envPaths": [{"name": "default", "path": ".env"}]
+}
