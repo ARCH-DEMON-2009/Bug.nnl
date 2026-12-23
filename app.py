@@ -938,6 +938,13 @@ class Handler(BaseHTTPRequestHandler):
 
         self._send(404, "not found", "text/plain")
 
+        if path == "/dashboard":
+            with LOCK:
+                snap = {"records": S["done"], "pages": S["pages"],
+                        "failed_pages": S["failed"], "scheme": S["scheme"],
+                        "eff": S["eff"], "conc": S["conc"], "gap": S["gap"]}
+            return self._send(200, json.dumps(snap, indent=2), "application/json")
+
     def _api_users(self, qs):
         try:
             limit = min(SEARCH_LIMIT_MAX, max(1, int(qs.get("limit", ["60"])[0])))
