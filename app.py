@@ -762,7 +762,7 @@ function card(r,i){
   const mob=first(r,'mobile'); if(mob) fields.push(['mobile',mob]);
   const mail=first(r,'email'); if(mail) fields.push(['email',mail]);
   const co=first(col,'title')||first(r,'college_name'); if(co) fields.push(['college',co]);
-  const city=first(col,'city')||first(r,'college_city'); if(city) fields.push(['city',city]);
+  const city=(prof.college_city&&prof.college_city.title)||(r.college_city&&r.college_city.title); if(city) fields.push(['city',city]);
   const st=first(col,'state')||first(r,'college_state'); if(st) fields.push(['state',st]);
   const addr=first(r,'address'); if(addr) fields.push(['address',addr]);
   return `<div class="card" tabindex="0" data-i="${i}">
