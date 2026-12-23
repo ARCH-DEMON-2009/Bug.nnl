@@ -587,7 +587,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NNL user dump</title>
 <style>
-:root{--bg:#0b0f14;--p:#111823;--l:#1e2a3a;--t:#d7e3f0;--d:#7d8ea3;--g:#9ae600;--r:#ff4d5e;--c:#38d0ff}
+:root{--bg:#0b0f14;--p:#111823;--l:#1e2a3a;--t:#e0e0e0;--d:#7f8c8d;--g:#2ecc71;--r:#e74c3c;--c:#3498db}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t);font:13px ui-monospace,Menlo,Consolas,monospace;padding:24px;max-width:860px}
 h1{font-size:15px;color:var(--g);margin:0 0 4px}
@@ -610,6 +610,14 @@ code{background:#080d13;border:1px solid var(--l);padding:1px 4px;border-radius:
 </style>
 <h1>NNL · unauthenticated user dump</h1>
 <p>Bug 1 — <code>GET __ENDPOINT__</code> · scheme <b id="sch">–</b> · size <b id="eff">–</b></p>
+<p style="font-size:11px;color:var(--d);margin-top:-10px;">Data from external API • Real-time pagination • Powered by NNL</p>
+<div class="stat-bar" style="background:var(--p);border:1px solid var(--l);border-radius:0 0 10px 10px;padding:8px 12px;margin:-8px -10px 12px -10px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;">
+    <div><b id="stat-rec">0</b><span>records</span></div>
+    <div><b id="stat-pgs">0</b><span>pages</span></div>
+    <div><b id="stat-tot">–</b><span>total</span></div>
+  </div>
+</div>
 
 <div class="card">
   <h2>crawl</h2>
@@ -645,7 +653,7 @@ code{background:#080d13;border:1px solid var(--l);padding:1px 4px;border-radius:
     <div class="st e"><b id="pf">0</b><span>ping fails</span></div>
   </div>
   <p id="wake" style="margin:10px 0 0"></p>
-  <a class="btn" href="/users">⌕ browse fetched users</a>
+  <a class="btn" style="background:var(--g);color:var(--bg);" href="/users">👥 browse fetched users</a>
   <button id="go">▶ resume crawl</button>
   <button id="rtry">↻ retry failed pages</button>
   <button onclick="location.href='/manifest.json'">manifest</button>
@@ -688,7 +696,7 @@ USERS_PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fetched users · NNL dump</title>
 <style>
-:root{--bg:#0b0f14;--p:#111823;--l:#1e2a3a;--t:#d7e3f0;--d:#7d8ea3;--g:#9ae600;--r:#ff4d5e;--c:#38d0ff}
+:root{--bg:#0b0f14;--p:#111823;--l:#1e2a3a;--t:#e0e0e0;--d:#7f8c8d;--g:#2ecc71;--r:#e74c3c;--c:#3498db}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t);font:13px ui-monospace,Menlo,Consolas,monospace}
 header{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--l);padding:12px 16px}
@@ -728,9 +736,10 @@ main{max-width:1400px;margin:0 auto;padding:16px;display:grid;gap:10px;grid-temp
     <h1><a href="/">← NNL dump</a></h1>
     <span class="count" id="count">–</span>
     <div class="spacer"></div>
-    <input type="search" id="q" placeholder="search name, mobile, email, college, city…" autocomplete="off" autofocus>
+    <input type="search" id="q" placeholder="search name, mobile, email, college, city… (type to search)" autocomplete="off" autofocus>
     <button id="clear">clear</button>
     <a class="btn" href="/users.json" download>⬇ json</a>
+<a class="btn" style="margin-left:10px;" href="/dashboard">📊 dashboard</a>
   </div>
 </header>
 <main id="out"></main>
